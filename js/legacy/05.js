@@ -1,0 +1,2 @@
+function openWallet(){const el=document.getElementById('walletScreen');const app=document.getElementById('app');if(el.parentElement!==app)app.appendChild(el);el.classList.remove('closing');el.classList.add('visible');el.setAttribute('aria-hidden','false')}
+function closeWallet(){const el=document.getElementById('walletScreen');if(!el.classList.contains('visible'))return;el.classList.remove('visible');el.classList.add('closing');el.setAttribute('aria-hidden','true');setTimeout(()=>el.classList.remove('closing'),280)}

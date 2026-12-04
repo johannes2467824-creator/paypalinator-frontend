@@ -1,0 +1,29 @@
+/* The original generic modal must never remain behind a full-screen subpage. */
+#app:has(#spPage.open) #modal.open {display:none!important}
+/* Screenshot-matched linked businesses landing page. */
+.sp-page .fix-business-screen{position:relative;min-height:1120px;padding-top:42px}
+.sp-page .fix-business-art{position:relative;width:700px;height:430px;margin:0 auto 45px;perspective:950px}
+.sp-page .fix-business-tile{position:absolute;display:flex;align-items:center;justify-content:center;width:166px;height:103px;border-radius:25px;color:white;font-size:32px;font-weight:900;letter-spacing:-1px;transform:rotate(-26deg) skew(12deg,5deg);box-shadow:0 16px 0 var(--side),0 22px 24px #0007;background:var(--tile);text-shadow:0 1px 2px #0003}
+.sp-page .fix-business-tile:nth-child(1){left:268px;top:0}
+.sp-page .fix-business-tile:nth-child(2){left:135px;top:80px}
+.sp-page .fix-business-tile:nth-child(3){left:403px;top:80px}
+.sp-page .fix-business-tile:nth-child(4){left:4px;top:164px}
+.sp-page .fix-business-tile:nth-child(5){left:267px;top:164px}
+.sp-page .fix-business-tile:nth-child(6){left:535px;top:164px}
+.sp-page .fix-business-tile:nth-child(7){left:134px;top:248px}
+.sp-page .fix-business-tile:nth-child(8){left:402px;top:248px;color:#df2746}
+.sp-page .fix-business-tile:nth-child(9){left:269px;top:332px}
+.sp-page .fix-business-heading{font-size:61px;line-height:1.08;letter-spacing:-2.6px;font-weight:900;text-align:center;margin:26px -5px 0}
+.sp-page .fix-qr-heading{font-size:66px;line-height:1.05;font-weight:900;letter-spacing:-2.7px;margin:10px 0 28px}
+.sp-page .fix-qr-desc{font-size:35px;line-height:1.42;margin:0 0 40px}
+.sp-page .fix-qr-add{display:flex;align-items:center;gap:54px;width:100%;height:116px;background:none;border:0;color:#fff;text-align:left;font-size:32px;padding:0 60px}
+.sp-page .fix-qr-add .plus{font-size:55px;font-weight:300}
+.sp-page .fix-qr-add .arrow{margin-left:auto;font-size:52px;color:#aaa}
+.sp-page .fix-qr-later{position:absolute;bottom:10px;left:0;width:100%;height:100px;background:none;border:0;color:#fff;font-size:32px;font-weight:750}
+.sp-page.fix-business-open .sp-back,.sp-page.fix-qr-open .sp-back{display:none}
+.sp-page .fix-top-x{position:absolute;top:102px;right:32px;z-index:5;width:94px;height:94px;border:1px solid #444;border-radius:50%;background:#202020;color:#fff;font-size:59px;line-height:1}
+.sp-page .fix-info{right:145px;font-size:44px}
+.sp-page.fix-business-open .sp-scroll{top:215px;bottom:90px}
+.sp-page.fix-qr-open .sp-scroll{top:210px;bottom:155px}
+.sp-page.fix-qr-open .sp-action{display:none!important}
+.sp-page.fix-business-open~#bottomNav,.sp-page.fix-qr-open~#bottomNav{display:none}

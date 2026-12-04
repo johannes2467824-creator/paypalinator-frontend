@@ -1,0 +1,31 @@
+/* Additional scroll-only account content: no changes to the initial viewport. */
+#accountsContent .preference-card{height:auto;min-height:265px;display:block;padding:30px 35px 34px}
+#accountsContent .preference-row{display:flex;gap:26px;align-items:center;min-height:142px;cursor:pointer}
+#accountsContent .preference-row .cart-icon{width:104px;height:104px}
+#accountsContent .preference-row .preference-text{padding:0}
+#accountsContent .preference-row .preference-text small{font-size:27px}
+#accountsContent .preference-row + .preference-row{margin-top:5px}
+#accountsContent .account-card{margin-top:25px}
+/* All original page and tab contents use the same gentle transition. */
+@keyframes motionTab{from{opacity:0;transform:translate3d(28px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes motionMain{from{opacity:.65;transform:translate3d(35px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes motionSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes motionSheetDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
+@keyframes motionKeypadIn{from{opacity:0;transform:translateX(110px)}to{opacity:1;transform:translateX(0)}}
+@keyframes motionSpin{to{transform:rotate(360deg)}}
+@keyframes motionFade{from{opacity:0}to{opacity:1}}
+.page.active{animation:motionMain .38s cubic-bezier(.22,1,.36,1) both}
+.motion-enter{animation:motionTab .42s cubic-bezier(.22,1,.36,1) both!important}
+.scanner.open{animation:motionMain .38s cubic-bezier(.22,1,.36,1)}
+.scanner .get-paid-content,.scanner .scan-frame{animation:motionFade .3s ease}
+.modal.open .modal-sheet{animation:motionSheetUp .38s cubic-bezier(.22,1,.36,1)}
+.money-screen{display:block!important;visibility:hidden;pointer-events:none;transform:translateY(100%)}
+.money-screen.open{visibility:visible;pointer-events:auto;animation:motionSheetUp .5s cubic-bezier(.22,1,.36,1) both;transform:translateY(0)}
+.money-screen.leaving{visibility:visible;pointer-events:none;animation:motionSheetDown .35s cubic-bezier(.4,0,1,1) both}
+.money-screen .money-display,.money-screen .money-sek,.money-screen .money-presets,.money-screen .money-keypad,.money-screen .money-next{visibility:hidden}
+.money-screen.ready .money-display,.money-screen.ready .money-sek,.money-screen.ready .money-presets,.money-screen.ready .money-keypad,.money-screen.ready .money-next{visibility:visible;animation:motionKeypadIn .52s cubic-bezier(.22,1,.36,1) both}
+.money-screen.ready .money-sek{animation-delay:.04s}.money-screen.ready .money-presets{animation-delay:.08s}.money-screen.ready .money-keypad{animation-delay:.12s}.money-screen.ready .money-next{animation-delay:.16s}
+.money-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.money-screen.loading .money-loading{display:flex}
+.money-spinner{width:108px;height:108px;border:9px solid #333;border-top-color:#5bc9fa;border-right-color:#5bc9fa;border-radius:50%;animation:motionSpin .8s linear infinite}
+@media(prefers-reduced-motion:reduce){.page.active,.motion-enter,.scanner.open,.modal.open .modal-sheet,.money-screen.open,.money-screen.leaving,.money-screen.ready .money-display,.money-screen.ready .money-sek,.money-screen.ready .money-presets,.money-screen.ready .money-keypad,.money-screen.ready .money-next{animation-duration:.01ms!important}}

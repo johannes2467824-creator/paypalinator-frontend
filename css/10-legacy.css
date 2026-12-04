@@ -1,0 +1,7 @@
+#sendPage #transferContent{position:absolute;inset:0;pointer-events:none}
+#sendPage #transferContent:not(.hidden) .transfer-amount,
+#sendPage #transferContent:not(.hidden) .currency-select,
+#sendPage #transferContent:not(.hidden) .transfer-controls{pointer-events:auto}
+#sendPage #transferContent.motion-enter{animation:none!important;transform:none!important;opacity:1!important}
+#sendPage #transferContent:not(.hidden) .transfer-controls{position:absolute;left:34px;right:34px;bottom:200px;display:block!important;opacity:1!important;visibility:visible!important}
+#sendPage #transferContent:not(.hidden) #transferKeys{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>Northstore — PayPalinator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/config.js"></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand">
+      <div class="brand-mark">N</div>
+      <div class="eyebrow">NORTHSTORE PRODUCT</div>
+      <h1>PayPalinator<span>.</span></h1>
+      <p>Your account. Your workspace. One secure sign-in.</p>
+      <div class="feature"><b>01</b><span>License-backed account access</span></div>
+      <div class="feature"><b>02</b><span>Your app data stays in your browser</span></div>
+      <div class="feature"><b>03</b><span>Secure account authentication</span></div>
+      <div class="brand-foot">A Northstore release · Version 1.0</div>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button">Sign in</button>
+        <button class="tab" id="registerTab" type="button">Create account</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h2>Sign in</h2><p>Enter your PayPalinator account details.</p></div>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="8"></label>
+        <button class="primary" type="submit">Sign in <span>→</span></button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <div class="form-heading"><span class="eyebrow">LICENSE REQUIRED</span><h2>Create account</h2><p>Buy a PayPalinator license from Northstore, then enter the key below.</p></div>
+        <label>License key<input name="licenseKey" type="text" autocomplete="off" placeholder="NORTH-XXXX-XXXX-XXXX" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8"></label>
+        <button class="primary" type="submit">Activate license & create account <span>→</span></button>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div class="secure-note"><span>●</span> License keys are checked by the Northstore server.</div>
+      <a class="store-link" href="https://northstore.store" target="_blank" rel="noopener">Get a license at northstore.store ↗</a>
+    </section>
+  </main>
+</body>
+</html>

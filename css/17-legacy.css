@@ -1,0 +1,6 @@
+/* Keep the email legible at the app's native 828px canvas size. */
+#demoPayScreen .demo-pay-center{left:28px;right:28px;width:auto;top:825px}
+#demoPayScreen .demo-pay-recipient-row{display:flex;align-items:center;justify-content:center;gap:17px;width:100%;margin-top:24px;min-width:0}
+#demoPayScreen .demo-pay-default-avatar{flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:#363636;color:#fff;display:grid;place-items:center}
+#demoPayScreen .demo-pay-default-avatar svg{width:44px;height:44px}
+#demoPayScreen #demoPaySuccessRecipient{font-size:43px!important;font-weight:800;line-height:1.12;overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:calc(100% - 89px);text-align:left}

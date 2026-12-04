@@ -1,0 +1,30 @@
+/* Review is fixed inside the scaled 828x1792 app; no page scrolling. */
+#demoPayScreen .demo-pay-content{top:205px;bottom:255px;overflow:hidden!important;padding-bottom:0!important}
+#demoPayScreen .demo-pay-heading{font-size:51px;line-height:1.07;letter-spacing:-1.7px;margin-bottom:22px;overflow-wrap:anywhere}
+#demoPayScreen .demo-pay-note{font-size:30px;padding:0;margin:0 0 16px;min-height:55px}
+#demoPayScreen .demo-pay-box{border-radius:40px;padding:19px 24px;margin:14px 0;min-height:112px;font-size:28px;gap:20px}
+#demoPayScreen .demo-pay-box small{font-size:23px;line-height:1.27;margin-top:5px}
+#demoPayScreen .demo-pay-icon{width:86px;height:86px;font-size:40px}
+#demoPayScreen .demo-pay-icon svg{width:47px;height:47px}
+#demoPayScreen .demo-pay-summary{margin:34px 18px 0;font-size:25px}
+#demoPayScreen .demo-pay-line{margin:17px 0}
+#demoPayScreen #demoPayRecipientSummary{overflow-wrap:anywhere;max-width:62%}
+#demoPayScreen .demo-pay-button{bottom:95px}
+#demoPayScreen .demo-pay-center{left:35px;right:35px;width:auto;top:825px}
+#demoPayScreen #demoPaySuccessRecipient{font-size:clamp(24px,5vw,54px);overflow-wrap:anywhere;line-height:1.12;max-width:100%}
+#demoPayScreen .demo-pay-foot{bottom:290px}
+#demoPayScreen .demo-pay-foot a{color:#56c8f5;text-decoration:underline;cursor:pointer}
+#activityContent .baby-activity-list{position:absolute;top:410px;left:34px;right:34px;bottom:180px;overflow-y:auto;scrollbar-width:none}
+.baby-activity-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}
+.baby-activity-header h2{font-size:46px;margin:0;font-weight:750}
+.baby-activity-tools{display:flex;gap:24px}
+.baby-activity-tools button{border:0;background:#333;width:72px;height:72px;border-radius:50%;font-size:35px}
+.baby-activity-item{width:100%;border:0;background:transparent;color:#fff;display:flex;align-items:center;gap:24px;text-align:left;margin-bottom:36px;padding:0}
+.baby-activity-icon{width:88px;height:88px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none}
+.baby-activity-icon svg{width:43px;height:43px}
+.baby-activity-person{font-size:31px;min-width:0;flex:1;overflow-wrap:anywhere}
+.baby-activity-person small{display:block;font-size:27px;color:#aaa;margin-top:5px}
+.baby-activity-value{font-size:31px;align-self:flex-start;white-space:nowrap}
+.linked-box.baby-has-cards{gap:26px}
+.baby-card-mini{width:110px;height:72px;border-radius:8px;background:linear-gradient(130deg,#8ab7ae,#53897d);flex:none;display:flex;align-items:flex-end;justify-content:flex-end;padding:7px;font-size:17px;font-weight:900}
+.baby-card-meta{font-size:31px;min-width:0}.baby-card-meta small{display:block;color:#bcbcbc;margin-top:12px;font-size:28px}

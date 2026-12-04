@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>iPhone 14 App Preview</title>
+
+
+
+
+
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/auth-guard.css">
+<script src="js/config.js"></script>
+<script src="js/auth-guard.js" defer></script>
+
+</head>
+<body>
+
+<div class="phone-stage">
+<div class="phone-space" id="phoneSpace">
+<div class="iphone" id="iphone">
+<div class="screen">
+
+<div class="app" id="app">
+
+<!-- ME -->
+<div class="page active" id="mePage">
+ <div class="top-heading">
+  <h1>YOUR NAME</h1>
+  <button class="bell" onclick="openModal('Notifications')">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+    <path d="M10 21h4"/>
+   </svg>
+  </button>
+ </div>
+
+ <div class="tabs account-tabs" id="meTabs">
+  <button class="tab active" onclick="switchMe('Accounts')">Accounts</button>
+  <button class="tab" onclick="switchMe('Activity')">Activity</button>
+  <button class="tab" onclick="switchMe('Subscriptions')">Subscriptions</button>
+  <button class="tab" onclick="switchMe('Settings')">Settings</button>
+ </div>
+
+ <div class="section" id="accountsContent">
+  <div class="account-card">
+   <div class="balance-card"><div class="balance-card-header"><span>PayPal balance</span><img src="assets/babylogocard.svg" alt="baby card logo" onerror="this.style.visibility='hidden'"></div><div class="balance" id="balance">0,00 kr</div></div>
+   <button class="add-money" onclick="openMoney()">
+    <span class="money-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <rect x="2" y="5" width="20" height="14"/>
+      <rect x="8" y="9" width="8" height="6" rx="4"/>
+     </svg>
+    </span>
+    Add Money
+   </button>
+  </div>
+
+  <div class="section-heading">
+   <h2>Linked banks and cards</h2>
+   <button class="plus" onclick="openWallet()">+</button>
+  </div>
+  <div class="linked-box">Add banks and cards to check out securely with.</div>
+
+  <h2 class="preferences-title">Payment Preferences</h2>
+  <div class="preference-card" onclick="openModal('Online payments')">
+   <div class="cart-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+     <path d="M2 4h3l3 12h11l3-9H6"/>
+     <circle cx="9" cy="20" r="1.5"/><circle cx="19" cy="20" r="1.5"/>
+    </svg>
+   </div>
+   <div class="preference-text">Online payments<small>Choose your preferred method</small></div>
+  </div>
+ </div>
+
+ <div id="activityContent" class="hidden">
+  <div class="empty-activity">
+   <div class="receipt-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7">
+     <path d="M5 2h14v20l-7-3-7 3z"/>
+     <path d="M9 8h6M9 12h6"/>
+    </svg>
+   </div>
+   <h2>No activity here yet</h2>
+   <p>Once you make a demo transaction with baby, it’ll appear here.</p>
+  </div>
+ </div>
+
+ <div id="subscriptionsContent" class="hidden">
+  <div class="subscriptions-content">
+   <div class="subscription-art">
+    <div class="art-tile">↗</div>
+    <div class="art-tile">A</div>
+    <div class="art-tile">◉</div>
+    <div class="art-tile">◆</div>
+    <div class="art-tile">HELLO<br>FRESH</div>
+    <div class="art-tile">Disney+</div>
+    <div class="art-tile">N</div>
+    <div class="art-tile">◉</div>
+   </div>
+   <h2>Stay on top of your subscriptions</h2>
+  </div>
+ </div>
+
+ <div id="settingsContent" class="section hidden">
+  <button class="send-option" onclick="openModal('Personal information')">Personal information</button>
+  <button class="send-option" onclick="openModal('Security')">Security</button>
+  <button class="send-option" onclick="openModal('Notifications')">Notifications</button>
+  <button class="send-option" onclick="openModal('Payment preferences')">Payment preferences</button>
+ </div>
+</div>
+
+<!-- SEND -->
+<div class="page" id="sendPage">
+ <div class="top-heading">
+  <h1>Send</h1>
+  <button class="bell" onclick="openModal('Notifications')">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+    <path d="M10 21h4"/>
+   </svg>
+  </button>
+ </div>
+
+ <div class="tabs send-tabs" id="sendTabs">
+  <button class="tab active" onclick="switchSend('Transfer')">Transfer</button>
+  <button class="tab" onclick="switchSend('Contacts')">Contacts</button>
+  <button class="tab" onclick="switchSend('Split')">Split</button>
+  <button class="tab" onclick="switchSend('More')">More</button>
+ </div>
+
+ <button class="top-qr" onclick="openScanner()">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+   <path d="M2 2h9v9H2zm2 2v5h5V4zm9-2h9v9h-9zm2 2v5h5v-5zM2 13h9v9H2zm2 2v5h5v-5z"/>
+   <path d="M13 13h3v3h-3zm5 0h4v2h-2v2h-2zm-5 5h2v4h-2zm4 0h2v2h3v2h-5zm4-2h1v3h-1z"/>
+  </svg>
+ </button>
+
+ <!-- Transfer -->
+ <div id="transferContent">
+  <div class="transfer-amount">
+   <span id="transferDisplay">0</span><small>kr</small>
+  </div>
+  <button class="currency-select" onclick="openModal('Currency')">
+   <span class="flag"></span>SEK
+   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m4 9 8 8 8-8"/></svg>
+  </button>
+  <div class="transfer-controls">
+   <div class="number-grid" id="transferKeys"></div>
+   <div class="transfer-actions">
+    <button class="white-button" onclick="transferAction('Request')">Request</button>
+    <button class="white-button" onclick="transferAction('Send')">Send</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- Contacts -->
+ <div id="contactsContent" class="section full hidden">
+  <div class="contact-search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
+   </svg>
+   <input placeholder="Name, phone, email, @username">
+  </div>
+  <div class="contacts-intro">
+   <div class="blue-coin">$</div>
+   <h2>Simple ways to move money</h2>
+  </div>
+  <button class="send-option contact-card" onclick="openScanner()">
+   <span class="send-option-icon">
+    <svg viewBox="0 0 24 24" fill="white">
+     <path d="M2 2h9v9H2zm2 2v5h5V4zm9-2h9v9h-9zm2 2v5h5v-5zM2 13h9v9H2zm2 2v5h5v-5z"/>
+     <path d="M13 13h3v3h-3zm5 0h4v2h-2v2h-2zm-5 5h2v4h-2zm4 0h2v2h3v2h-5zm4-2h1v3h-1z"/>
+    </svg>
+   </span>
+   <span>Scan with QR code<div class="sub">No details to enter, just pay and go</div></span>
+  </button>
+ </div>
+
+ <!-- Split -->
+ <div id="splitContent" class="hidden">
+  <div class="section split-scroll">
+   <div class="split-illustration">
+    <div class="split-ring"></div>
+    <div class="split-person p1">👨🏻</div>
+    <div class="split-person p2">👩🏻</div>
+    <div class="split-person p3">🧑🏻</div>
+    <div class="split-person p4">👨🏽</div>
+    <div class="split-receipt">
+     TOTAL: $25.50<hr>
+     1 × BANK FEE<hr>
+     1 × SERVICE<hr>
+     TOTAL: $25.50
+    </div>
+   </div>
+   <h2 class="split-title"><span>Split up</span> group expenses with ease</h2>
+   <p class="split-description">Ask people to pay their share for dinner, trips, rent, whatever -- it doesn't need to be awkward.</p>
+   <div class="split-info">
+    <div class="split-info-row">
+     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/>
+      <path d="M2 22v-4a6 6 0 0 1 12 0v4M12 22v-4a6 6 0 0 1 10 0v4"/>
+     </svg>
+     Decide who owes what, or split it evenly.
+    </div>
+    <div class="split-info-row">
+     <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <circle cx="12" cy="12" r="9"/><path d="M12 3v9l-7 6M12 12l7 6"/>
+     </svg>
+     We'll send out requests to help collect it.
+    </div>
+   </div>
+  </div>
+  <button class="split-start" onclick="openModal('Start a Split')">Start a Split</button>
+ </div>
+
+ <!-- More -->
+ <div id="moreContent" class="section full hidden" style="top:510px">
+  <button class="send-option" onclick="openModal('Send to a bank account')">
+   <span class="send-option-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+     <path d="M2 9 12 3l10 6M4 9h16M5 10v10M10 10v10M15 10v10M20 10v10M2 21h20"/>
+    </svg>
+   </span>
+   Send to a bank account
+  </button>
+  <button class="send-option" onclick="openModal('Send to a mobile wallet')">
+   <span class="send-option-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+     <path d="M3 7h18v13H3zM3 7V5h18M3 11h18M16 16h3"/>
+    </svg>
+   </span>
+   Send to a mobile wallet
+  </button>
+  <button class="send-option" onclick="openModal('Send cash for pickup')">
+   <span class="send-option-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+     <path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="3"/>
+    </svg>
+   </span>
+   Send cash for pickup
+  </button>
+  <button class="send-option" onclick="openModal('Send to a debit card')">
+   <span class="send-option-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+     <path d="M3 5h18v14H3zM3 10h18M14 15h5"/>
+    </svg>
+   </span>
+   Send to a debit card
+  </button>
+ </div>
+</div>
+
+<!-- Persistent navigation -->
+<div class="bottom-nav" id="bottomNav">
+ <div class="nav-pill">
+  <button class="nav-item active" id="meNav" onclick="switchMain('Me')">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <circle cx="12" cy="6" r="4"/><path d="M5 22v-3a7 7 0 0 1 14 0v3z"/>
+   </svg>
+   Me
+  </button>
+  <button class="nav-item" id="sendNav" onclick="switchMain('Send')">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <path d="M8 21V3M3 8l5-5 5 5M16 3v18m-5-5 5 5 5-5"/>
+   </svg>
+   Send
+  </button>
+ </div>
+ <button class="nav-qr" onclick="openScanner()">
+  <svg viewBox="0 0 24 24" fill="white">
+   <path d="M2 2h9v9H2zm2 2v5h5V4zm9-2h9v9h-9zm2 2v5h5v-5zM2 13h9v9H2zm2 2v5h5v-5z"/>
+   <path d="M13 13h3v3h-3zm5 0h4v2h-2v2h-2zm-5 5h2v4h-2zm4 0h2v2h3v2h-5zm4-2h1v3h-1z"/>
+  </svg>
+ </button>
+</div>
+
+<!-- Add Money -->
+<div class="money-screen" id="moneyScreen">
+ <button class="close-circle" onclick="closeMoney()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+   <path d="M5 5 19 19M19 5 5 19"/>
+  </svg>
+ </button>
+ <div class="money-display"><span id="moneyDisplay">10</span><small>kr</small></div>
+ <div class="money-sek"><span class="flag"></span>SEK</div>
+ <div class="money-presets">
+  <button class="preset selected" data-amount="10" onclick="selectPreset(10)">10 kr</button>
+  <button class="preset" data-amount="25" onclick="selectPreset(25)">25 kr</button>
+  <button class="preset" data-amount="50" onclick="selectPreset(50)">50 kr</button>
+  <button class="preset" data-amount="100" onclick="selectPreset(100)">100 kr</button>
+ </div>
+ <div class="money-keypad"><div class="number-grid" id="moneyKeys"></div></div>
+ <button class="money-next" onclick="addMoney()">Next</button>
+</div>
+
+<!-- QR scanner -->
+<div class="scanner" id="scanner">
+ <button class="close-circle" onclick="closeScanner()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+   <path d="M5 5 19 19M19 5 5 19"/>
+  </svg>
+ </button>
+ <div class="scanner-tabs">
+  <button class="scanner-tab active" onclick="switchScanner('Scan to Pay')">Scan to Pay</button>
+  <button class="scanner-tab" onclick="switchScanner('Get Paid')">Get Paid</button>
+ </div>
+ <div class="scanner-title" id="scannerTitle">Center code in the box</div>
+ <div class="scanner-window">
+  <div class="scan-frame">
+   <div class="scan-corner tl"></div>
+   <div class="scan-corner tr"></div>
+   <div class="scan-corner bl"></div>
+   <div class="scan-corner br"></div>
+  </div>
+  <div class="get-paid-content">
+   <div class="demo-qr" id="demoQR"></div>
+   <span>QR code</span>
+  </div>
+ </div>
+ <div class="scanner-bottom">
+  <button class="scanner-tool" onclick="toggleFlash()" aria-label="Flashlight">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+    <path d="M5 3h14v6l-5 5v7h-4v-7L5 9z"/>
+   </svg>
+  </button>
+  <button class="scanner-tool" onclick="openModal('Choose image')" aria-label="Choose image">
+   <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+    <rect x="3" y="3" width="18" height="18"/>
+    <circle cx="9" cy="9" r="2"/>
+    <path d="m3 19 6-6 4 4 3-3 5 5"/>
+   </svg>
+  </button>
+ </div>
+</div>
+
+<!-- Generic dialog -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-sheet">
+  <div class="modal-head">
+   <h2 id="modalTitle">Details</h2>
+   <button class="modal-close" onclick="closeModal()">×</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+</div><!-- app -->
+<div class="notch"></div>
+<div class="home-indicator"></div>
+</div><!-- screen -->
+</div><!-- iphone -->
+</div><!-- phone-space -->
+</div><!-- stage -->
+
+
+<!-- ORIGINAL DESIGN PRESERVED: settings, transitions, and rear camera additions -->
+
+
+
+
+
+
+
+<div class="recipient-flow" id="recipientFlow" aria-hidden="true">
+ <button class="recipient-close" onclick="recipientExit()" aria-label="Close">×</button>
+ <div class="recipient-title"><span id="recipientVerb">Send</span> <span class="recipient-amount" id="recipientAmount">1 kr</span> <span id="recipientPreposition">to</span></div>
+ <label class="recipient-search"><svg viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input placeholder="Name, phone, email, @username" autocomplete="off"></label>
+ <div class="recipient-intro"><div class="recipient-dollar">＄</div><h2>Simple ways to move money</h2></div>
+ <button class="recipient-qr" onclick="recipientScan()"><span class="recipient-qr-icon">▦</span><span>Scan with QR code<small>No details to enter, just pay and go</small></span></button>
+ <div class="recipient-dimmer" id="recipientDimmer"></div>
+ <div class="recipient-confirm" id="recipientConfirm"><button class="recipient-confirm-close" onclick="recipientContinue()">×</button><h2>Are you sure you want to cancel<br>the transaction?</h2><button class="recipient-cancel" onclick="recipientCancel()">Cancel Transaction</button><button class="recipient-continue" onclick="recipientContinue()">Continue with Transfer</button></div>
+</div>
+
+
+
+<div class="wallet-screen" id="walletScreen" aria-hidden="true">
+ <button class="wallet-close" onclick="closeWallet()" aria-label="Close">×</button>
+ <h1 class="wallet-title">Add to Wallet</h1>
+ <div class="wallet-list">
+  <button class="wallet-row" onclick="openModal('Debit and credit cards')">
+   <span class="wallet-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="6" width="18" height="12"/><path d="M3 10h18M14 14h4"/></svg></span>
+   <span class="wallet-row-copy">Debit and credit cards<small>Keep your card info secure<br>when shopping.</small></span><span class="wallet-chevron">›</span>
+  </button>
+  <button class="wallet-row" onclick="openModal('Banks')">
+   <span class="wallet-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 9 12 3l10 6M4 10h16M5 10v10m5-10v10m4-10v10m5-10v10M2 21h20"/></svg></span>
+   <span class="wallet-row-copy">Banks<small>Transfer funds you receive to your bank account. Use it to make payments too.</small></span><span class="wallet-chevron">›</span>
+  </button>
+ </div>
+</div>
+
+
+<div class="sp-page" id="spPage" aria-hidden="true">
+ <button class="sp-back" onclick="spClose()" aria-label="Back">‹</button>
+ <div class="sp-scroll" id="spBody"></div>
+ <button class="sp-action" id="spAction" style="display:none"></button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="demoPayScreen" class="demo-pay-screen" aria-hidden="true">
+ <div id="demoPayReview">
+  <div class="demo-pay-top"><button class="demo-pay-round" id="demoPayBack">‹</button><button class="demo-pay-round" id="demoPayClose">×</button></div>
+  <div class="demo-pay-content"><h1 class="demo-pay-heading">Send <em id="demoPayAmountTop">1 kr</em> to <em id="demoPayRecipientTop">recipient</em></h1><input class="demo-pay-note" placeholder="Add a note..." maxlength="200">
+   <div class="demo-pay-box"><div class="demo-pay-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18l-2-5H5L3 9Zm1 0v11h16V9M9 20v-7h6v7M3 9c0 4 5 4 5 0m0 0c0 4 4 4 4 0m0 0c0 4 4 4 4 0m0 0c0 4 5 4 5 0"/></svg></div><div>Goods &amp; Services<small>Get a full refund if an eligible item gets lost or damaged. Seller pays a small fee.<br><u style="color:#55c8f5">More on Purchase Protection</u></small></div><span class="demo-pay-chevron">⌄</span></div>
+   <div class="demo-pay-box"><div class="demo-pay-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="14" rx="1"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></div><div id="demoPayAddress">No account address added<small>Add your address in Settings</small></div><span class="demo-pay-chevron">⌄</span></div>
+   <div class="demo-pay-box" id="demoPayCardBox"><div class="demo-pay-icon" id="demoPayCardIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h5"/></svg></div><div id="demoPayCard">No card selected<small>Add a card in Wallet</small></div><span class="demo-pay-chevron">⌄</span></div>
+   <div class="demo-pay-summary"><div class="demo-pay-line"><span>Send to</span><span id="demoPayRecipientSummary"></span></div><div class="demo-pay-line"><span>Transfer amount</span><span id="demoPayAmountSummary"></span></div><div class="demo-pay-line"><span>PayPal fee ⓘ</span><span>No fee</span></div><div class="demo-pay-line"><span>Total you pay</span><span id="demoPayTotal"></span></div><div class="demo-pay-line"><span>Estimated delivery</span><span>In seconds</span></div></div>
+  </div><button class="demo-pay-button" id="demoPaySubmit">Pay 1,00 kr</button>
+ </div>
+ <div class="demo-pay-success" id="demoPaySuccess"><button class="demo-pay-round" style="position:absolute;right:34px;top:100px" id="demoPaySuccessClose">×</button><div class="demo-pay-check">✓</div><div class="demo-pay-sent">Sent</div><div class="demo-pay-center"><strong id="demoPaySuccessAmount">1<small>kr</small></strong><div class="demo-pay-recipient-row"><span class="demo-pay-default-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.3-7 8-7s8 2.5 8 7z"/></svg></span><div id="demoPaySuccessRecipient">recipient</div></div></div><div class="demo-pay-foot">We'll let <span id="demoPayFootName">the recipient</span> know that you sent money. View details in your <a href="#" id="demoPayActivityLink">Activity</a>.</div><button class="demo-pay-button" id="demoPayDone">Done</button></div>
+</div>
+
+
+
+
+
+
+
+
+<!-- Keep navigation hidden only while an actual full-screen flow is active.
+     Hidden page content must not suppress the tabs after a top-up. -->
+
+
+<!-- Add Money navigation and account/cardholder-name synchronization -->
+
+
+
+
+
+
+
+
+
+<!-- Display-only terminology update. Original functions, keys, classes, and image paths are untouched. -->
+
+<script src="js/legacy/01.js"></script>
+<script src="js/legacy/02.js"></script>
+<script src="js/legacy/03.js"></script>
+<script src="js/legacy/04.js"></script>
+<script src="js/legacy/05.js"></script>
+<script src="js/legacy/06.js"></script>
+<script src="js/legacy/07.js"></script>
+<script src="js/legacy/08.js"></script>
+<script src="js/legacy/09.js"></script>
+<script src="js/legacy/10.js"></script>
+<script src="js/legacy/11.js"></script>
+<script src="js/legacy/12.js"></script>
+<script src="js/legacy/13.js"></script>
+<script src="js/legacy/14.js"></script>
+<script src="js/legacy/15.js"></script>
+<script src="js/legacy/16.js"></script>
+</body>
+</html>

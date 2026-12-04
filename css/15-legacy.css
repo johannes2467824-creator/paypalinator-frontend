@@ -1,0 +1,4 @@
+#app:not(:has(#moneyScreen.open, #moneyScreen.loading, #moneyScreen.ready, #moneyScreen.leaving, #spPage.open, #demoPayScreen.active, #recipientFlow.visible)) #bottomNav {
+ display:flex!important; visibility:visible!important; pointer-events:auto!important;
+}
+#app:has(#moneyScreen.leaving) #bottomNav {display:none!important}

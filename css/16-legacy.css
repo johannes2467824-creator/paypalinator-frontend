@@ -1,0 +1,8 @@
+/* The money keypad is a full-screen flow, not part of the bottom tabs. */
+#app:has(#moneyScreen.open) #bottomNav,
+#app:has(#moneyScreen.loading) #bottomNav,
+#app:has(#moneyScreen.ready) #bottomNav,
+#app:has(#spPage.open) #bottomNav,
+#app:has(#demoPayScreen.active) #bottomNav{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#moneyScreen.open,#moneyScreen.loading,#moneyScreen.ready{z-index:120!important}
+#moneyScreen.leaving{z-index:120!important}

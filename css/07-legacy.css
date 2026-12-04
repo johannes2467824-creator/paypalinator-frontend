@@ -1,0 +1,30 @@
+/* Screenshot-matched subpages, authored in the app's original 828x1792 coordinate space. */
+.sp-page{position:absolute;inset:0;background:#000;color:white;z-index:82;display:none;overflow:hidden;font-family:'DM Sans',Arial,sans-serif}
+.sp-page.open{display:block;animation:spIn .28s ease both}
+@keyframes spIn{from{opacity:.5;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.sp-back{position:absolute;top:102px;left:32px;width:89px;height:89px;border-radius:50%;background:#242424;border:1px solid #444;color:#fff;font-size:55px;display:grid;place-items:center;z-index:4}
+.sp-scroll{position:absolute;top:205px;bottom:185px;left:34px;right:34px;overflow-y:auto;scrollbar-width:none}
+.sp-scroll::-webkit-scrollbar{display:none}
+.sp-title{font-size:64px;line-height:1.07;font-weight:900;letter-spacing:-2.7px;margin:18px 0 40px}
+.sp-description{font-size:29px;line-height:1.38;color:#bbb;margin:0 0 36px}
+.sp-heading{font-size:35px;font-weight:800;margin:38px 0 20px}
+.sp-card{background:#202020;border-radius:29px;padding:28px;margin:24px 0;font-size:30px;line-height:1.3}
+.sp-field{width:100%;height:104px;background:#202020;border:2px solid #333;border-radius:24px;color:#fff;font-size:31px;padding:0 24px;outline:none;margin:12px 0 30px}
+.sp-field:focus{border-color:#69cfff}
+.sp-label{font-size:28px;color:#aaa;margin:15px 0 0}
+.sp-row{width:100%;min-height:110px;border:0;border-bottom:2px solid #292929;background:transparent;color:#fff;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:20px;font-size:30px;padding:18px 5px}
+.sp-row small{display:block;font-size:24px;color:#aaa;margin-top:10px}
+.sp-chevron{font-size:48px;color:#aaa}
+.sp-action{position:absolute;bottom:208px;left:34px;right:34px;width:calc(100% - 68px);height:102px;border-radius:60px;border:0;background:#fff;color:#000;font-size:31px;font-weight:800;z-index:2}
+.sp-toggle{width:92px;height:53px;border:0;border-radius:40px;background:#555;position:relative;flex-shrink:0}
+.sp-toggle:before{content:'';position:absolute;left:6px;top:6px;width:41px;height:41px;border-radius:50%;background:#ddd;transition:transform .2s}
+.sp-toggle.on{background:#fff}.sp-toggle.on:before{background:#111;transform:translateX(39px)}
+.sp-empty{position:absolute;left:34px;right:34px;top:620px;text-align:center;font-size:34px;line-height:1.3;font-weight:800}
+.sp-empty-icon{width:125px;height:125px;background:#303030;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;font-size:52px}
+.sp-bottom-mask{position:absolute;bottom:0;left:0;right:0;height:175px;pointer-events:none}
+.sp-pills{display:flex;gap:14px;margin:25px 0}.sp-pill{border-radius:50px;background:#222;padding:14px 23px;border:0;color:white;font-size:26px}.sp-pill.selected{background:#444}
+/* The keypad must remain in the active Send page and above all non-modal overlays. */
+#sendPage.active #transferContent:not(.hidden){display:block;visibility:visible}
+#sendPage.active #transferContent:not(.hidden) .transfer-controls{z-index:8;visibility:visible;opacity:1}
+#sendPage.active #transferContent:not(.hidden) .number-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sendPage.active #transferContent:not(.hidden) .number-key{display:grid;visibility:visible;pointer-events:auto}

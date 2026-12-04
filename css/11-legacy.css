@@ -1,0 +1,6 @@
+/* Transfer must never retain a tab animation's final transform or opacity. */
+#sendPage #transferContent:not(.hidden){animation:none!important;transform:none!important;opacity:1!important;visibility:visible!important}
+#sendPage #transferContent:not(.hidden) .transfer-controls,
+#sendPage #transferContent:not(.hidden) #transferKeys,
+#sendPage #transferContent:not(.hidden) #transferKeys .number-key{animation:none!important;transform:none!important;opacity:1!important;visibility:visible!important}
+#sendPage #transferContent:not(.hidden) #transferKeys{display:grid!important}

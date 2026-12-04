@@ -1,0 +1,5 @@
+/* Keep the empty state in the visible Activity panel, even when the list has no entries. */
+#activityContent:not(.hidden){position:absolute;inset:0;display:block;pointer-events:none}
+#activityContent:not(.hidden) .empty-activity{position:absolute;top:690px;left:34px;right:34px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:3}
+#activityContent:not(.hidden) .baby-activity-list{z-index:4;pointer-events:auto}
+#activityContent:not(.hidden) .empty-activity[style*="display: none"]{display:none!important}
