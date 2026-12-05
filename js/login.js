@@ -6,8 +6,12 @@
 
   if (localStorage.getItem("northstore_access_token")) {
     fetch(`${api}/api/auth/me`, {headers:{Authorization:`Bearer ${localStorage.getItem("northstore_access_token")}`}})
-      .then(r => { if(r.ok) location.replace("app.html"); else localStorage.removeItem("northstore_access_token"); })
-      .catch(() => {});
+      .then(async r => {
+        if (!r.ok) throw new Error("Session expired");
+        const data = await r.json();
+        location.replace(data.user?.role === "admin" ? "admin.html" : "app.html");
+      })
+      .catch(() => localStorage.removeItem("northstore_access_token"));
   }
 
   function show(mode) {
@@ -34,7 +38,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Request failed. Please try again.");
       localStorage.setItem("northstore_access_token", result.token);
-      location.replace("app.html");
+      location.replace(endpoint.endsWith("/login") && result.user?.role === "admin" ? "admin.html" : "app.html");
     } catch (error) {
       message.textContent = error.message || "Could not connect to the server.";
     } finally {

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>PayPalinator — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/config.js"></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">N</span><div><b>PAYPALINATOR</b><small>ADMIN CONSOLE</small></div></div>
+      <nav>
+        <button class="nav active" data-view="overview">◫ <span>Overview</span></button>
+        <button class="nav" data-view="accounts">♙ <span>Accounts</span></button>
+        <button class="nav" data-view="licenses">⌑ <span>Licenses</span></button>
+      </nav>
+      <div class="side-bottom"><div class="admin-chip"><span class="dot"></span><span id="adminEmail">Administrator</span></div><button id="logout" class="logout">↪ Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">NORTHSTORE / PAYPALINATOR</div><h1 id="pageTitle">Overview</h1></div><div class="top-right"><span class="live"><i></i> API connected</span><button id="refresh" class="ghost">↻ Refresh</button></div></header>
+      <div id="notice" class="notice" role="status"></div>
+
+      <section id="view-overview" class="view">
+        <div class="intro"><div><h2>Welcome back.</h2><p>Here is the current state of your PayPalinator platform.</p></div></div>
+        <div class="stats">
+          <article class="stat"><span>Total accounts</span><strong id="totalAccounts">—</strong><small>All registered users</small></article>
+          <article class="stat"><span>Active accounts</span><strong id="activeAccounts">—</strong><small>Currently enabled</small></article>
+          <article class="stat"><span>Deactivated</span><strong id="deactivatedAccounts">—</strong><small>Access disabled</small></article>
+          <article class="stat"><span>Expired accounts</span><strong id="expiredAccounts">—</strong><small>Past their expiry date</small></article>
+        </div>
+        <div class="stats three">
+          <article class="stat"><span>Unused licenses</span><strong id="unusedLicenses">—</strong><small>Ready to redeem</small></article>
+          <article class="stat"><span>Redeemed licenses</span><strong id="redeemedLicenses">—</strong><small>Already activated</small></article>
+          <article class="stat"><span>Revoked licenses</span><strong id="revokedLicenses">—</strong><small>No longer redeemable</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Manage customers and product access.</p></div></div><div class="quick-actions"><button class="primary" data-goto="licenses">＋ Generate licenses</button><button class="secondary" data-goto="accounts">⌕ Search accounts</button></div></div>
+      </section>
+
+      <section id="view-accounts" class="view hidden">
+        <div class="panel">
+          <div class="panel-head"><div><h2>Accounts</h2><p>Search users and manage account access.</p></div></div>
+          <div class="toolbar"><input id="userSearch" placeholder="Search by email or account ID"><select id="userStatus"><option value="">All statuses</option><option value="active">Active</option><option value="deactivated">Deactivated</option></select><button id="searchUsers" class="secondary">Search</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Created</th><th>Expires</th><th>Actions</th></tr></thead><tbody id="usersRows"><tr><td colspan="6" class="empty">Loading accounts…</td></tr></tbody></table></div>
+          <div class="table-foot"><span id="usersCount">—</span><div><button id="usersPrev" class="small-btn">←</button><span id="usersPage">1</span><button id="usersNext" class="small-btn">→</button></div></div>
+        </div>
+      </section>
+
+      <section id="view-licenses" class="view hidden">
+        <div class="panel generator">
+          <div class="panel-head"><div><h2>Generate license keys</h2><p>Keys start their validity period when redeemed.</p></div></div>
+          <form id="licenseForm" class="generator-form">
+            <label>Quantity<input id="quantity" type="number" min="1" max="500" value="10" required></label>
+            <label>Validity<select id="durationUnit"><option value="days">Days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option><option value="lifetime">Lifetime</option></select></label>
+            <label id="durationValueWrap">Duration<input id="durationValue" type="number" min="1" max="3650" value="30" required></label>
+            <button class="primary" type="submit" id="generateButton">Generate keys <span>→</span></button>
+          </form>
+          <div id="generatedBox" class="generated hidden"><div class="generated-head"><b id="generatedTitle">Generated keys</b><div><button id="copyKeys" class="small-btn">Copy all</button><button id="downloadKeys" class="small-btn">Download</button></div></div><textarea id="generatedKeys" readonly rows="7"></textarea><p>These keys are shown only once here. Save them securely before leaving this page.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>License inventory</h2><p>Review and revoke unused keys.</p></div></div>
+          <div class="toolbar"><input id="licenseSearch" placeholder="Search order reference or ID"><select id="licenseStatus"><option value="">All statuses</option><option value="unused">Unused</option><option value="redeemed">Redeemed</option><option value="revoked">Revoked</option></select><button id="searchLicenses" class="secondary">Search</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Status</th><th>Duration</th><th>Order ref</th><th>Redeemed</th><th>Expires</th><th>Action</th></tr></thead><tbody id="licensesRows"><tr><td colspan="7" class="empty">Loading licenses…</td></tr></tbody></table></div>
+          <div class="table-foot"><span id="licensesCount">—</span><div><button id="licensesPrev" class="small-btn">←</button><span id="licensesPage">1</span><button id="licensesNext" class="small-btn">→</button></div></div>
+        </div>
+      </section>
+      <footer>Northstore PayPalinator · Administrator workspace</footer>
+    </main>
+  </div>
+</body>
+</html>
